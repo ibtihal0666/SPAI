@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnostic Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>DIAGNOSTIC REPORT</h1>
+
+    <p>CATEGORY: {{ problem.title }}</p>
+
+    <hr>
+
+    <p>DETECTED PROBLEM:</p>
+
+    <h2>{{ result[0] }}</h2>
+
+    <p>POSSIBLE CAUSE:</p>
+
+    <p>{{ result[1] }}</p>
+
+    <hr>
+
+    <p>RECOMMENDED SOLUTIONS:</p>
+
+   {% for solution in result[2] %}
+    {% if solution.startswith('- SOURCE :') %}
+        <p class="source">{{ solution }}</p>
+    {% else %}
+        <p><span class="solution-mark">[+]</span> {{ solution }}</p>
+    {% endif %}
+{% endfor %}
+    <hr>
+
+    <p class="status">STATUS: DIAGNOSIS COMPLETED</p>
+
+    <a href="/questions">[ NEW DIAGNOSIS ]</a>
+
+    <br><br>
+
+    <a href="/">[ HOME ]</a>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnostic Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>DIAGNOSTIC SYSTEM</h1>
+
+    <p>SELECTED CATEGORY: {{ problem.title }}</p>
+
+    <p>ANSWER ALL QUESTIONS:</p>
+
+    <form method="POST">
+
+        {% for id, question in problem.questions %}
+
+            <div class="question">
+
+                <p>{{ loop.index }}. {{ question }}</p>
+
+                <label>
+                    <input type="radio" name="{{ id }}" value="yes" required>
+                    YES
+                </label>
+
+                <label>
+                    <input type="radio" name="{{ id }}" value="no" required>
+                    NO
+                </label>
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit">ANALYZE PROBLEM</button>
+
+    </form>
+
+    <p class="status">STATUS: WAITING FOR ANSWERS...</p>
+
+    <a href="/questions">[ BACK TO CATEGORIES ]</a>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnostic Categories</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>COMPUTER DIAGNOSTIC SYSTEM</h1>
+
+    <p>SELECT YOUR PROBLEM CATEGORY:</p>
+
+    <nav>
+        <a href="/diagnose/boot">[1] BOOT & POWER</a>
+        <a href="/diagnose/screen">[2] SCREEN PROBLEMS</a>
+        <a href="/diagnose/slow">[3] SLOW COMPUTER</a>
+        <a href="/diagnose/overheating">[4] OVERHEATING</a>
+        <a href="/diagnose/network">[5] NETWORK PROBLEMS</a>
+    </nav>
+
+    <p class="status">STATUS: WAITING FOR SELECTION...</p>
+
+    <a href="/">[ BACK ]</a>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000000;
+    color: #FFFFFF;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 40px;
+    line-height: 1.8;
+}
+
+h1 {
+    color: #FF75B5;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    color: #FF75B5;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+p {
+    color: #FFFFFF;
+    margin-bottom: 15px;
+}
+
+a {
+    display: block;
+    width: fit-content;
+    color: #FF75B5;
+    text-decoration: none;
+    margin: 10px 0;
+}
+
+a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+nav {
+    margin: 25px 0;
+}
+
+.question {
+    margin: 25px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333333;
+}
+
+.question p {
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+label {
+    color: #FFFFFF;
+    margin-right: 25px;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    accent-color: #FF75B5;
+    cursor: pointer;
+}
+
+button {
+    background: transparent;
+    color: #FF75B5;
+    border: 1px solid #FF75B5;
+    padding: 10px 22px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px 0;
+}
+
+button:hover {
+    background: #FF75B5;
+    color: #000000;
+}
+
+.status {
+    color: #FF75B5;
+    margin-top: 25px;
+}
+
+.source {
+    color: #ffff00;
+    margin-top: 12px;
+}
+
+.solution-mark {
+    color: #FF75B5;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #333333;
+    margin: 25px 0;
+}
