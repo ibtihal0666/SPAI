@@ -5,43 +5,36 @@
     <title>Diagnostic Results</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
     <h1>DIAGNOSTIC REPORT</h1>
 
     <p>CATEGORY: {{ problem.title }}</p>
 
     <hr>
 
-    <p>DETECTED PROBLEM:</p>
+    <p>DETECTED PROBLEMS:</p>
 
-    <h2>{{ result[0] }}</h2>
+    {% for item in results %}
+        <h2>{{ item.title }}</h2>
 
-    <p>POSSIBLE CAUSE:</p>
+        <p>POSSIBLE CAUSE:</p>
+        <p>{{ item.description }}</p>
 
-    <p>{{ result[1] }}</p>
+        <p>RECOMMENDED SOLUTIONS:</p>
 
-    <hr>
+        {% for step in item.steps %}
+            <p><span class="solution-mark">[+]</span> {{ step }}</p>
+        {% endfor %}
 
-    <p>RECOMMENDED SOLUTIONS:</p>
+        <p class="source">- SOURCE : {{ item.source }} -</p>
 
-   {% for solution in result[2] %}
-    {% if solution.startswith('- SOURCE :') %}
-        <p class="source">{{ solution }}</p>
-    {% else %}
-        <p><span class="solution-mark">[+]</span> {{ solution }}</p>
-    {% endif %}
-{% endfor %}
-    <hr>
+        <hr>
+    {% endfor %}
 
     <p class="status">STATUS: DIAGNOSIS COMPLETED</p>
 
     <a href="/questions">[ NEW DIAGNOSIS ]</a>
-
     <br><br>
-
     <a href="/">[ HOME ]</a>
-
 </body>
 </html>
